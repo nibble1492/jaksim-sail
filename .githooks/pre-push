@@ -1,0 +1,28 @@
+#!/bin/sh
+# 푸시 전 검사: 브랜치 이름과 테스트
+# 결정 기록: docs/decisions/002-커밋-전-검사.md
+
+branch=$(git rev-parse --abbrev-ref HEAD)
+
+# main은 초기 세팅 기간에만 직접 푸시를 허용한다 (봇 첫 응답부터는 브랜치·PR)
+if [ "$branch" != "main" ]; then
+    if ! echo "$branch" | LC_ALL=C grep -qE '^(feat|fix|refactor|test|docs|chore)/[0-9]+-[a-z0-9-]+$'; then
+        echo ""
+        echo "❌ 브랜치 이름이 규칙과 달라 푸시를 멈췄습니다."
+        echo "   지금 브랜치: $branch"
+        echo "   올바른 형식: 종류/이슈번호-짧은-설명 (영어 소문자·숫자·-)"
+        echo "   예: feat/12-quest-check"
+        echo "   고치는 법: git branch -m 새-이름"
+        exit 1
+    fi
+fi
+
+echo "[푸시 전 검사] 테스트 실행 중... (Docker Desktop이 켜져 있어야 합니다)"
+if ! ./gradlew test -q; then
+    echo ""
+    echo "❌ 테스트가 실패해 푸시를 멈췄습니다."
+    echo "   확인: build/reports/tests/test/index.html 에서 실패한 테스트 보기"
+    exit 1
+fi
+
+echo "✅ 푸시 전 검사 통과"

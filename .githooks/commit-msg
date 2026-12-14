@@ -1,0 +1,20 @@
+#!/bin/sh
+# 커밋 메시지 형식 검사: "종류: 내용" 또는 "종류: 내용 (#이슈)"
+# 종류: feat, fix, refactor, test, docs, chore (AGENTS.md 컨벤션)
+
+first_line=$(head -n 1 "$1")
+
+# git이 자동으로 만드는 Merge·Revert 메시지는 통과
+case "$first_line" in
+    Merge*|Revert*) exit 0 ;;
+esac
+
+if ! echo "$first_line" | LC_ALL=C grep -qE '^(feat|fix|refactor|test|docs|chore): .+'; then
+    echo ""
+    echo "❌ 커밋 메시지 형식이 맞지 않아 커밋을 멈췄습니다."
+    echo "   지금 메시지: $first_line"
+    echo "   올바른 형식: 종류: 한국어 ~한다 (#이슈)"
+    echo "   예: feat: 일일 퀘스트 체크를 추가한다 (#12)"
+    echo "   종류: feat, fix, refactor, test, docs, chore"
+    exit 1
+fi

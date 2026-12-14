@@ -1,0 +1,28 @@
+#!/bin/sh
+# 커밋 전 검사: 코드 포맷(Spotless)과 비밀값(gitleaks)
+# 결정 기록: docs/decisions/002-커밋-전-검사.md
+
+echo "[커밋 전 검사] 코드 포맷 확인 중..."
+if ! ./gradlew spotlessCheck -q; then
+    echo ""
+    echo "❌ 코드 포맷이 맞지 않아 커밋을 멈췄습니다."
+    echo "   고치는 법: ./gradlew spotlessApply 실행 → git add → 다시 커밋"
+    exit 1
+fi
+
+echo "[커밋 전 검사] 비밀값 확인 중..."
+if ! command -v gitleaks >/dev/null 2>&1; then
+    echo ""
+    echo "❌ gitleaks가 설치되어 있지 않습니다."
+    echo "   설치: winget install Gitleaks.Gitleaks (설치 후 터미널 재시작)"
+    exit 1
+fi
+
+if ! gitleaks git --pre-commit --staged --redact --no-banner; then
+    echo ""
+    echo "❌ 커밋하려는 파일에서 비밀값(토큰·비밀번호 등)으로 보이는 내용을 찾아 커밋을 멈췄습니다."
+    echo "   고치는 법: 위에 나온 파일·줄에서 값을 지우고 환경 변수(.env)로 옮긴 뒤 다시 커밋"
+    exit 1
+fi
+
+echo "✅ 커밋 전 검사 통과"

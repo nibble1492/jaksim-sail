@@ -67,6 +67,18 @@ spotless {
     }
 }
 
+// Git hook: .githooks 폴더를 hook 위치로 등록한다 (컴파일할 때 자동 실행)
+def gitDir = file('.git')
+tasks.register('installGitHooks', Exec) {
+    description = '.githooks 폴더를 git hook 위치로 등록한다'
+    onlyIf { gitDir.exists() }
+    commandLine 'git', 'config', 'core.hooksPath', '.githooks'
+}
+
+tasks.named('compileJava') {
+    dependsOn 'installGitHooks'
+}
+
 tasks.named('test') {
     useJUnitPlatform()
 }
