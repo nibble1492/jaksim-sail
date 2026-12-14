@@ -9,5 +9,4 @@ public class JaksimSailApplication {
     public static void main(String[] args) {
         SpringApplication.run(JaksimSailApplication.class, args);
     }
-
 }

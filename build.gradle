@@ -2,6 +2,7 @@ plugins {
     id 'java'
     id 'org.springframework.boot' version '4.2.0'
     id 'io.spring.dependency-management' version '1.1.7'
+    id 'com.diffplug.spotless' version '8.12.0' // 코드 포맷 검사
 }
 
 group = 'io.github.nibble1492'
@@ -57,6 +58,13 @@ dependencies {
 
     // JUnit
     testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
+}
+
+// Spotless: 코드 포맷 (Palantir, 4칸·120자). 검사=spotlessCheck, 수정=spotlessApply
+spotless {
+    java {
+        palantirJavaFormat()
+    }
 }
 
 tasks.named('test') {

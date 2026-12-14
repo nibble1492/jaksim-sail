@@ -9,7 +9,5 @@ import org.springframework.context.annotation.Import;
 class JaksimSailApplicationTests {
 
     @Test
-    void contextLoads() {
-    }
-
+    void contextLoads() {}
 }
