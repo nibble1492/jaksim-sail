@@ -1,3 +1,10 @@
 spring:
   application:
     name: jaksim-sail
+  config:
+    # 프로젝트 루트의 .env(KEY=값)를 설정으로 읽는다. 파일이 없으면 건너뛴다(서버는 환경 변수로 받음)
+    import: optional:file:.env[.properties]
+
+discord:
+  token: ${DISCORD_TOKEN}
+  guild-id: ${DISCORD_GUILD_ID}
