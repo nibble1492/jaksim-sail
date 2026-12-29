@@ -17,7 +17,7 @@ public class DiscordConfig {
     @ConditionalOnProperty(name = "discord.enabled", havingValue = "true", matchIfMissing = true)
     public JDA jda(
             @Value("${discord.token}") String token,
-            @Value("${discord.guild-id}") String guildId,
+            @Value("${discord.guild-id}") long guildId,
             PingCommandListener listener)
             throws InterruptedException {
         JDA jda = JDABuilder.createLight(token, Collections.emptyList())
